@@ -1,0 +1,81 @@
+{% extends "help/_base_help.html" %}
+
+{% block help_content %}
+<h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6">Understanding ROI Metrics</h2>
+
+<div class="space-y-6 text-gray-700 dark:text-gray-300 leading-relaxed">
+    <p>After saving a scenario, the calculator produces six key metrics. Understanding what each metric means — and how it's calculated — helps you make informed decisions and present compelling business cases.</p>
+
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-8">Monthly Time Saved (Hours)</h3>
+    <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 p-4">
+        <p class="text-sm mb-2"><strong class="text-gray-900 dark:text-white">What it means:</strong> The total number of employee hours freed up each month by automating this process.</p>
+        <p class="text-sm mb-2"><strong class="text-gray-900 dark:text-white">How it's calculated:</strong></p>
+        <div class="bg-white dark:bg-gray-800 rounded-lg px-4 py-3 font-mono text-sm text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-600">
+            Monthly Time Saved = (Manual Time per Txn &times; Time Saved %) &times; Transactions per Month &divide; 60
+        </div>
+        <p class="text-sm mt-2 text-gray-500 dark:text-gray-400"><strong>Example:</strong> 15 min/txn &times; 85% saved &times; 500 txns/month &divide; 60 = 106.25 hours/month</p>
+    </div>
+
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-8">Monthly Cost Savings</h3>
+    <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 p-4">
+        <p class="text-sm mb-2"><strong class="text-gray-900 dark:text-white">What it means:</strong> The net dollar amount saved each month, accounting for labor savings, error reduction benefits, and ongoing maintenance costs.</p>
+        <p class="text-sm mb-2"><strong class="text-gray-900 dark:text-white">How it's calculated:</strong></p>
+        <div class="bg-white dark:bg-gray-800 rounded-lg px-4 py-3 font-mono text-xs sm:text-sm text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-600 space-y-1">
+            <p>Labor Savings = Monthly Time Saved &times; Hourly Rate</p>
+            <p>Error Bonus = Labor Savings &times; Error Rate Reduction %</p>
+            <p>Monthly Cost Savings = Labor Savings + Error Bonus - Maintenance Cost</p>
+        </div>
+        <p class="text-sm mt-2 text-gray-500 dark:text-gray-400"><strong>Example:</strong> 106.25 hrs &times; $35 = $3,718.75 labor + $2,975 error bonus - $500 maintenance = $6,193.75/month</p>
+    </div>
+
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-8">Annual Cost Savings</h3>
+    <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 p-4">
+        <p class="text-sm mb-2"><strong class="text-gray-900 dark:text-white">What it means:</strong> The total net savings projected over a full year.</p>
+        <p class="text-sm mb-2"><strong class="text-gray-900 dark:text-white">How it's calculated:</strong></p>
+        <div class="bg-white dark:bg-gray-800 rounded-lg px-4 py-3 font-mono text-sm text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-600">
+            Annual Cost Savings = Monthly Cost Savings &times; 12
+        </div>
+    </div>
+
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-8">Annual ROI (%)</h3>
+    <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 p-4">
+        <p class="text-sm mb-2"><strong class="text-gray-900 dark:text-white">What it means:</strong> The percentage return on your automation investment in the first year. A positive ROI means the automation pays for itself and generates additional savings within the first year.</p>
+        <p class="text-sm mb-2"><strong class="text-gray-900 dark:text-white">How it's calculated:</strong></p>
+        <div class="bg-white dark:bg-gray-800 rounded-lg px-4 py-3 font-mono text-sm text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-600">
+            Annual ROI = (Annual Savings - Development Cost) &divide; Development Cost &times; 100%
+        </div>
+        <p class="text-sm mt-2 text-gray-500 dark:text-gray-400"><strong>Interpretation:</strong> An ROI of 200% means you earn back your investment plus 2x in net savings during the first year.</p>
+    </div>
+
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-8">Payback Period (Months)</h3>
+    <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 p-4">
+        <p class="text-sm mb-2"><strong class="text-gray-900 dark:text-white">What it means:</strong> How many months it takes for cumulative savings to equal the development cost. After this point, the automation is generating pure profit.</p>
+        <p class="text-sm mb-2"><strong class="text-gray-900 dark:text-white">How it's calculated:</strong></p>
+        <div class="bg-white dark:bg-gray-800 rounded-lg px-4 py-3 font-mono text-sm text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-600">
+            Payback Period = Development Cost &divide; Monthly Cost Savings
+        </div>
+        <p class="text-sm mt-2 text-gray-500 dark:text-gray-400"><strong>Good target:</strong> Most successful RPA projects have a payback period under 12 months. Under 6 months is excellent.</p>
+    </div>
+
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-8">Break-Even Month</h3>
+    <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 p-4">
+        <p class="text-sm mb-2"><strong class="text-gray-900 dark:text-white">What it means:</strong> The specific month number where your cumulative net benefit turns positive — the first month where total savings exceed total costs (development + maintenance).</p>
+        <p class="text-sm mb-2"><strong class="text-gray-900 dark:text-white">How it's calculated:</strong></p>
+        <div class="bg-white dark:bg-gray-800 rounded-lg px-4 py-3 font-mono text-sm text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-600">
+            Break-Even Month = Ceiling of Payback Period
+        </div>
+        <p class="text-sm mt-2 text-gray-500 dark:text-gray-400">This is the payback period rounded up to the next whole month, since savings are realized month by month.</p>
+    </div>
+
+    <div class="bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 rounded-lg p-4 mt-6">
+        <div class="flex">
+            <svg class="w-5 h-5 text-primary-600 dark:text-primary-400 mt-0.5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div class="text-sm text-primary-800 dark:text-primary-200">
+                <p><strong>About the Error Reduction Bonus:</strong> The error rate reduction is modeled as a percentage bonus on top of labor savings. This reflects the real-world cost of errors — rework, corrections, and downstream impact. For example, if your error rate reduction is 80%, the calculator adds 80% of the labor savings as an additional benefit.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

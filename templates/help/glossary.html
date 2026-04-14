@@ -1,0 +1,112 @@
+{% extends "help/_base_help.html" %}
+
+{% block help_content %}
+<h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6">Glossary & FAQ</h2>
+
+<div class="space-y-6 text-gray-700 dark:text-gray-300 leading-relaxed">
+
+    <!-- Glossary -->
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Key Terms</h3>
+
+    <dl class="space-y-4 mt-3">
+        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 p-4">
+            <dt class="font-semibold text-gray-900 dark:text-white">RPA (Robotic Process Automation)</dt>
+            <dd class="mt-1 text-sm">Technology that uses software robots (bots) to automate repetitive, rule-based business processes that are normally performed by humans.</dd>
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 p-4">
+            <dt class="font-semibold text-gray-900 dark:text-white">ROI (Return on Investment)</dt>
+            <dd class="mt-1 text-sm">A financial metric that measures the profitability of an investment. Calculated as (Net Benefit &divide; Investment Cost) &times; 100%. A positive ROI means the investment is generating more value than it costs.</dd>
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 p-4">
+            <dt class="font-semibold text-gray-900 dark:text-white">Transaction</dt>
+            <dd class="mt-1 text-sm">A single instance of a business process. For example, processing one invoice, entering one data record, or handling one customer request.</dd>
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 p-4">
+            <dt class="font-semibold text-gray-900 dark:text-white">Payback Period</dt>
+            <dd class="mt-1 text-sm">The time required for cumulative savings to equal the initial investment. After the payback period, the automation generates pure net positive value.</dd>
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 p-4">
+            <dt class="font-semibold text-gray-900 dark:text-white">Break-Even Point</dt>
+            <dd class="mt-1 text-sm">The specific month where cumulative savings first exceed cumulative costs. After this point, the net benefit is positive.</dd>
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 p-4">
+            <dt class="font-semibold text-gray-900 dark:text-white">Loaded Hourly Rate</dt>
+            <dd class="mt-1 text-sm">The true cost of an employee per hour, including salary, benefits, taxes, and overhead. Typically 1.3-1.5x the base hourly wage.</dd>
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 p-4">
+            <dt class="font-semibold text-gray-900 dark:text-white">Error Rate Reduction</dt>
+            <dd class="mt-1 text-sm">The percentage decrease in process errors expected from automation. RPA bots follow rules consistently, eliminating human errors like typos, missed steps, and data entry mistakes.</dd>
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 p-4">
+            <dt class="font-semibold text-gray-900 dark:text-white">Net Benefit</dt>
+            <dd class="mt-1 text-sm">The difference between cumulative savings and cumulative costs at any given point. A positive net benefit means the automation has generated more value than it has cost.</dd>
+        </div>
+    </dl>
+
+    <!-- FAQ -->
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-10">Frequently Asked Questions</h3>
+
+    <div class="space-y-4 mt-3" x-data="{ openFaq: null }">
+        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 overflow-hidden">
+            <button @click="openFaq = openFaq === 1 ? null : 1" class="w-full flex items-center justify-between px-4 py-3 text-left">
+                <span class="font-medium text-gray-900 dark:text-white text-sm">How accurate are the ROI calculations?</span>
+                <svg class="w-4 h-4 text-gray-500 transition-transform flex-shrink-0 ml-2" :class="{ 'rotate-180': openFaq === 1 }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="openFaq === 1" x-cloak x-transition class="px-4 pb-3 text-sm border-t border-gray-200 dark:border-gray-600 pt-3">
+                The calculations are as accurate as the inputs you provide. The calculator uses standard financial formulas for ROI, payback period, and break-even analysis. For the most reliable results, use actual data from your processes rather than estimates. Consider running a time study to measure manual processing times accurately.
+            </div>
+        </div>
+
+        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 overflow-hidden">
+            <button @click="openFaq = openFaq === 2 ? null : 2" class="w-full flex items-center justify-between px-4 py-3 text-left">
+                <span class="font-medium text-gray-900 dark:text-white text-sm">Can I compare scenarios from different projects?</span>
+                <svg class="w-4 h-4 text-gray-500 transition-transform flex-shrink-0 ml-2" :class="{ 'rotate-180': openFaq === 2 }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="openFaq === 2" x-cloak x-transition class="px-4 pb-3 text-sm border-t border-gray-200 dark:border-gray-600 pt-3">
+                Currently, the comparison feature works within a single project. To compare scenarios from different projects, you can export them to Excel and combine the data manually, or create a new project that contains all the scenarios you want to compare.
+            </div>
+        </div>
+
+        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 overflow-hidden">
+            <button @click="openFaq = openFaq === 3 ? null : 3" class="w-full flex items-center justify-between px-4 py-3 text-left">
+                <span class="font-medium text-gray-900 dark:text-white text-sm">What should I include in the development cost?</span>
+                <svg class="w-4 h-4 text-gray-500 transition-transform flex-shrink-0 ml-2" :class="{ 'rotate-180': openFaq === 3 }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="openFaq === 3" x-cloak x-transition class="px-4 pb-3 text-sm border-t border-gray-200 dark:border-gray-600 pt-3">
+                Include all one-time costs: process analysis and documentation, bot development/programming, testing and quality assurance, deployment and go-live support, initial training for the team, infrastructure setup (servers, licenses). Do not include ongoing costs like monthly licenses or support — those go in the Monthly Maintenance Cost field.
+            </div>
+        </div>
+
+        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 overflow-hidden">
+            <button @click="openFaq = openFaq === 4 ? null : 4" class="w-full flex items-center justify-between px-4 py-3 text-left">
+                <span class="font-medium text-gray-900 dark:text-white text-sm">Why is my ROI negative?</span>
+                <svg class="w-4 h-4 text-gray-500 transition-transform flex-shrink-0 ml-2" :class="{ 'rotate-180': openFaq === 4 }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="openFaq === 4" x-cloak x-transition class="px-4 pb-3 text-sm border-t border-gray-200 dark:border-gray-600 pt-3">
+                A negative annual ROI means the first year of savings doesn't cover the development cost. This doesn't necessarily mean the automation isn't worth it — check the payback period. If it's under 18-24 months, the automation may still be a good investment. Consider: lowering the development cost, increasing the scope (more transactions), or looking for processes with higher time savings.
+            </div>
+        </div>
+
+        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 overflow-hidden">
+            <button @click="openFaq = openFaq === 5 ? null : 5" class="w-full flex items-center justify-between px-4 py-3 text-left">
+                <span class="font-medium text-gray-900 dark:text-white text-sm">Can other people see my projects and scenarios?</span>
+                <svg class="w-4 h-4 text-gray-500 transition-transform flex-shrink-0 ml-2" :class="{ 'rotate-180': openFaq === 5 }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="openFaq === 5" x-cloak x-transition class="px-4 pb-3 text-sm border-t border-gray-200 dark:border-gray-600 pt-3">
+                No. Your projects, scenarios, and reports are completely private and only visible to your account. Each user has their own isolated workspace. Administrators can see all data through the admin panel, but other regular users cannot access your data.
+            </div>
+        </div>
+
+        <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 overflow-hidden">
+            <button @click="openFaq = openFaq === 6 ? null : 6" class="w-full flex items-center justify-between px-4 py-3 text-left">
+                <span class="font-medium text-gray-900 dark:text-white text-sm">How do I choose the right error rate reduction percentage?</span>
+                <svg class="w-4 h-4 text-gray-500 transition-transform flex-shrink-0 ml-2" :class="{ 'rotate-180': openFaq === 6 }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="openFaq === 6" x-cloak x-transition class="px-4 pb-3 text-sm border-t border-gray-200 dark:border-gray-600 pt-3">
+                Typical RPA implementations see 80-95% error reduction for rule-based processes. Start conservatively (e.g., 50-70%) if you're unsure. Consider: How structured is the process? Highly structured = higher reduction. How much human judgment is involved? More judgment = lower reduction. What's the current error rate? Higher current rates mean more room for improvement.
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

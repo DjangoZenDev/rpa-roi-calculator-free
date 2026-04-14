@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ SITE_NAME }} — Calculate Your RPA Return on Investment{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="relative overflow-hidden -mt-8 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
+    <!-- Background decoration -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-primary-400/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-4xl mx-auto text-center py-20 sm:py-28">
+        <div class="inline-flex items-center px-4 py-1.5 bg-primary-50 dark:bg-primary-900/30 border border-primary-200 dark:border-primary-800 rounded-full text-sm font-medium text-primary-700 dark:text-primary-300 mb-6">
+            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            Trusted by RPA teams worldwide
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+            <span class="text-gray-900 dark:text-white">Calculate Your</span><br>
+            <span class="bg-gradient-to-r from-primary-600 to-blue-500 bg-clip-text text-transparent">RPA ROI</span>
+            <span class="text-gray-900 dark:text-white"> in Seconds</span>
+        </h1>
+        <p class="mt-6 text-lg sm:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+            Make data-driven automation decisions. Input your process details and instantly see
+            monthly savings, payback period, and projected ROI over 3 years.
+        </p>
+        <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{% url 'accounts:register' %}"
+               class="group inline-flex items-center justify-center px-8 py-3.5 border border-transparent text-base font-semibold rounded-xl text-white bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 shadow-lg shadow-primary-600/25 hover:shadow-primary-600/40 transition-all duration-200">
+                Start Calculating — Free
+                <svg class="ml-2 w-5 h-5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="#features"
+               class="inline-flex items-center justify-center px-8 py-3.5 border border-gray-300 dark:border-gray-600 text-base font-semibold rounded-xl text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 shadow-sm">
+                See Features
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Bar -->
+<div class="bg-gradient-to-r from-primary-600 via-primary-700 to-blue-700 rounded-2xl p-8 sm:p-10 mb-16 shadow-xl shadow-primary-900/20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDE0djIwSDEwVjE0aDI2em0tMiAySDEydjE2aDIyVjE2eiIvPjwvZz48L2c+PC9zdmc+')] opacity-30"></div>
+    <div class="relative grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+        <div>
+            <p class="text-4xl sm:text-5xl font-extrabold text-white">85%</p>
+            <p class="text-primary-100 mt-2 text-sm font-medium uppercase tracking-wider">Avg. Time Saved</p>
+        </div>
+        <div class="sm:border-x sm:border-white/20">
+            <p class="text-4xl sm:text-5xl font-extrabold text-white">6 mo</p>
+            <p class="text-primary-100 mt-2 text-sm font-medium uppercase tracking-wider">Avg. Payback Period</p>
+        </div>
+        <div>
+            <p class="text-4xl sm:text-5xl font-extrabold text-white">300%+</p>
+            <p class="text-primary-100 mt-2 text-sm font-medium uppercase tracking-wider">Avg. First-Year ROI</p>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div id="features" class="py-16">
+    <div class="text-center mb-14">
+        <p class="text-sm font-semibold text-primary-600 dark:text-primary-400 uppercase tracking-wider mb-3">Features</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">Everything You Need to Justify RPA Investment</h2>
+        <p class="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Powerful features designed for RPA analysts, managers, and consultants.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% with features="Instant ROI Calculation|Enter your process details and see real-time results — monthly savings, annual ROI, and payback period.|primary|M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z,Interactive Charts|Beautiful 36-month projections showing cumulative savings, costs, and break-even visualization.|emerald|M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z,Compare Scenarios|Side-by-side comparison of multiple automation scenarios to find the best investment.|violet|M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4,PDF Reports|Generate professional branded PDF reports ready for stakeholder presentations.|rose|M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z,CSV & Excel Export|Export projections to CSV or Excel for further analysis in your favorite tools.|amber|M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z,Unlimited Projects|Organize calculations by project and department. No limits on projects or scenarios.|sky|M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" %}
+        {% endwith %}
+
+        <!-- Feature 1 -->
+        <div class="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-lg hover:border-primary-200 dark:hover:border-primary-800 transition-all duration-200 hover:-translate-y-0.5">
+            <div class="w-12 h-12 bg-gradient-to-br from-primary-100 to-primary-50 dark:from-primary-900/50 dark:to-primary-900/30 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Instant ROI Calculation</h3>
+            <p class="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">Enter your process details and see real-time results — monthly savings, annual ROI, and payback period.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-lg hover:border-emerald-200 dark:hover:border-emerald-800 transition-all duration-200 hover:-translate-y-0.5">
+            <div class="w-12 h-12 bg-gradient-to-br from-emerald-100 to-emerald-50 dark:from-emerald-900/50 dark:to-emerald-900/30 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Interactive Charts</h3>
+            <p class="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">Beautiful 36-month projections showing cumulative savings, costs, and break-even visualization.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-lg hover:border-violet-200 dark:hover:border-violet-800 transition-all duration-200 hover:-translate-y-0.5">
+            <div class="w-12 h-12 bg-gradient-to-br from-violet-100 to-violet-50 dark:from-violet-900/50 dark:to-violet-900/30 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Compare Scenarios</h3>
+            <p class="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">Side-by-side comparison of multiple automation scenarios to find the best investment.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-lg hover:border-rose-200 dark:hover:border-rose-800 transition-all duration-200 hover:-translate-y-0.5">
+            <div class="w-12 h-12 bg-gradient-to-br from-rose-100 to-rose-50 dark:from-rose-900/50 dark:to-rose-900/30 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">PDF Reports</h3>
+            <p class="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">Generate professional, branded PDF reports ready for stakeholder presentations.</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-lg hover:border-amber-200 dark:hover:border-amber-800 transition-all duration-200 hover:-translate-y-0.5">
+            <div class="w-12 h-12 bg-gradient-to-br from-amber-100 to-amber-50 dark:from-amber-900/50 dark:to-amber-900/30 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">CSV & Excel Export</h3>
+            <p class="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">Export projections to CSV or Excel for further analysis in your favorite tools.</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-lg hover:border-sky-200 dark:hover:border-sky-800 transition-all duration-200 hover:-translate-y-0.5">
+            <div class="w-12 h-12 bg-gradient-to-br from-sky-100 to-sky-50 dark:from-sky-900/50 dark:to-sky-900/30 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Unlimited Projects</h3>
+            <p class="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">Organize calculations by project and department. No limits on projects or scenarios.</p>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="relative overflow-hidden bg-gradient-to-br from-gray-900 to-gray-800 dark:from-gray-800 dark:to-gray-900 rounded-2xl p-10 sm:p-14 text-center my-8">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-20 -right-20 w-60 h-60 bg-primary-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-20 -left-20 w-60 h-60 bg-blue-500/20 rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Ready to Prove Your RPA ROI?</h2>
+        <p class="mt-4 text-lg text-gray-300 max-w-xl mx-auto">Create your free account and run your first calculation in under 2 minutes.</p>
+        <a href="{% url 'accounts:register' %}"
+           class="group inline-flex items-center mt-8 px-8 py-3.5 bg-white hover:bg-gray-100 text-gray-900 font-semibold rounded-xl transition-all shadow-lg hover:shadow-xl">
+            Get Started Now
+            <svg class="ml-2 w-5 h-5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+    </div>
+</div>
+{% endblock %}

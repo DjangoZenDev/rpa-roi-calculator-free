@@ -1,0 +1,68 @@
+{% extends "help/_base_help.html" %}
+
+{% block help_content %}
+<h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6">Getting Started</h2>
+
+<div class="space-y-6 text-gray-700 dark:text-gray-300 leading-relaxed">
+    <p>The RPA ROI Calculator helps you make data-driven decisions about which business processes to automate. In just a few minutes, you can calculate the potential return on investment for any robotic process automation initiative.</p>
+
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-8">Step 1: Create an Account</h3>
+    <p>Click <strong class="text-gray-900 dark:text-white">Get Started</strong> on the homepage or navigate to the registration page. You'll need:</p>
+    <ul class="list-disc list-inside space-y-1 ml-2">
+        <li>A username</li>
+        <li>An email address</li>
+        <li>A password</li>
+    </ul>
+    <p>After registering, you'll be automatically logged in and taken to your dashboard.</p>
+
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-8">Step 2: Create Your First Project</h3>
+    <p>Projects are the top-level containers for your automation analysis. Think of a project as a department or business function you're evaluating. From the dashboard, click <strong class="text-gray-900 dark:text-white">New Project</strong> and fill in:</p>
+    <ul class="list-disc list-inside space-y-1 ml-2">
+        <li><strong class="text-gray-900 dark:text-white">Project Name</strong> — e.g., "Finance Department Automation"</li>
+        <li><strong class="text-gray-900 dark:text-white">Description</strong> — a brief summary of the initiative</li>
+        <li><strong class="text-gray-900 dark:text-white">Department</strong> — the business unit this applies to</li>
+        <li><strong class="text-gray-900 dark:text-white">Company Name</strong> — your organization</li>
+    </ul>
+
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-8">Step 3: Add a Scenario</h3>
+    <p>Within a project, add one or more scenarios. Each scenario represents a specific process you're considering automating — like invoice processing, data entry, or report generation. You'll enter details about the current manual process and the expected automation costs.</p>
+
+    <div class="bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 rounded-lg p-4 mt-4">
+        <div class="flex">
+            <svg class="w-5 h-5 text-primary-600 dark:text-primary-400 mt-0.5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <p class="text-sm text-primary-800 dark:text-primary-200">
+                <strong>Tip:</strong> Start with a process you know well. It's easier to estimate inputs for a process you've observed firsthand.
+            </p>
+        </div>
+    </div>
+
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-8">Step 4: Review Results</h3>
+    <p>Once you save a scenario, the calculator instantly computes key metrics including monthly savings, annual ROI, and payback period. You'll also see 36-month projection charts showing cumulative savings vs. cost and net benefit over time.</p>
+
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-8">Step 5: Export Your Data</h3>
+    <p>When you're ready to share your findings, download a CSV report of your scenario data from the scenario detail page.</p>
+
+    <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4 mt-6 border border-gray-200 dark:border-gray-600">
+        <h4 class="text-sm font-semibold text-gray-900 dark:text-white mb-2">Quick Links</h4>
+        <div class="flex flex-wrap gap-3">
+            {% if user.is_authenticated %}
+            <a href="{% url 'calculator:project_create' %}" class="inline-flex items-center text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                Create a Project
+            </a>
+            <a href="{% url 'core:dashboard' %}" class="inline-flex items-center text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                Go to Dashboard
+            </a>
+            {% else %}
+            <a href="{% url 'accounts:register' %}" class="inline-flex items-center text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                Create an Account
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

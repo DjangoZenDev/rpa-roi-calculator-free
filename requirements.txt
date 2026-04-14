@@ -1,0 +1,28 @@
+# Django
+Django==5.2.1
+django-environ==0.12.0
+django-htmx==1.21.0
+django-crispy-forms==2.4
+crispy-tailwind==1.0.3
+
+# Database
+psycopg[binary]==3.2.6
+
+# Server
+gunicorn==23.0.0
+whitenoise==6.9.0
+
+# Celery
+celery[redis]==5.5.1
+redis==5.3.0
+
+# Reports
+weasyprint==63.1
+openpyxl==3.1.5
+
+# Testing
+pytest==8.3.5
+pytest-django==4.10.0
+
+# Dev tools
+django-debug-toolbar==5.1.0

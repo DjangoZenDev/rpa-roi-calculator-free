@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% load static core_tags %}
+
+{% block title %}{{ scenario.name }} — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+    <a href="{% url 'calculator:project_detail' scenario.project.pk %}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 inline-flex items-center">
+        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        {{ scenario.project.name }}
+    </a>
+    <div class="flex items-start justify-between mt-2">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ scenario.name }}</h1>
+            <p class="text-gray-600 dark:text-gray-400 mt-1">Process: {{ scenario.process_name }}</p>
+        </div>
+        <div class="flex items-center space-x-3">
+            <a href="{% url 'calculator:scenario_update' scenario.pk %}"
+               class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 border border-gray-300 dark:border-gray-600 px-4 py-2 rounded-lg transition">
+                Edit
+            </a>
+            <a href="{% url 'reports:download_csv' scenario.pk %}" class="inline-flex items-center text-sm bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-lg transition">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                CSV
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Key Metrics (6 basic) -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4">
+        <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Monthly Savings</p>
+        <p class="text-xl font-bold text-green-600 mt-1">{{ scenario.monthly_cost_savings|currency:CURRENCY_SYMBOL }}</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4">
+        <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Annual Savings</p>
+        <p class="text-xl font-bold text-green-600 mt-1">{{ scenario.annual_cost_savings|currency:CURRENCY_SYMBOL }}</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4">
+        <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Annual ROI</p>
+        <p class="text-xl font-bold text-primary-600 mt-1">{{ scenario.annual_roi|percentage }}</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4">
+        <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Time Saved/mo</p>
+        <p class="text-xl font-bold text-gray-900 dark:text-white mt-1">{{ scenario.monthly_time_saved_hours|hours }}</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4">
+        <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Payback Period</p>
+        <p class="text-xl font-bold text-gray-900 dark:text-white mt-1">{{ scenario.payback_period_months }} mo</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4">
+        <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Break Even</p>
+        <p class="text-xl font-bold text-gray-900 dark:text-white mt-1">Month {{ scenario.break_even_month }}</p>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Cumulative Savings vs. Cost (36 Months)</h3>
+        <div style="height: 320px">
+            <canvas id="savingsCostChart"></canvas>
+        </div>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Net Benefit Over Time</h3>
+        <div style="height: 320px">
+            <canvas id="netBenefitChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Upgrade Banner -->
+<div class="bg-gradient-to-r from-primary-600 to-primary-800 rounded-xl p-6 mb-8 text-white">
+    <div class="flex items-center justify-between">
+        <div>
+            <h3 class="text-lg font-bold">Unlock Premium Features</h3>
+            <p class="text-primary-100 mt-1 text-sm">Get FTE savings, NPV analysis, sensitivity analysis, process templates, scenario comparison, PDF & Excel reports, multi-currency support, and more.</p>
+        </div>
+        <a href="https://djangozen.com" target="_blank" class="flex-shrink-0 bg-white text-primary-700 font-semibold px-5 py-2.5 rounded-lg hover:bg-primary-50 transition text-sm">
+            Upgrade to Premium
+        </a>
+    </div>
+</div>
+
+<!-- Input Summary -->
+<div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 mb-8">
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Input Parameters</h3>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+        <div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Manual Time/Txn</p>
+            <p class="text-sm font-medium text-gray-900 dark:text-white">{{ scenario.manual_time_per_transaction }} min</p>
+        </div>
+        <div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Transactions/Month</p>
+            <p class="text-sm font-medium text-gray-900 dark:text-white">{{ scenario.transactions_per_month|floatformat:"0" }}</p>
+        </div>
+        <div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Hourly Rate</p>
+            <p class="text-sm font-medium text-gray-900 dark:text-white">{{ scenario.employee_hourly_rate|currency:CURRENCY_SYMBOL }}</p>
+        </div>
+        <div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Time Saved</p>
+            <p class="text-sm font-medium text-gray-900 dark:text-white">{{ scenario.time_saved_per_transaction }}%</p>
+        </div>
+        <div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Development Cost</p>
+            <p class="text-sm font-medium text-gray-900 dark:text-white">{{ scenario.automation_development_cost|currency:CURRENCY_SYMBOL }}</p>
+        </div>
+        <div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Monthly Maintenance</p>
+            <p class="text-sm font-medium text-gray-900 dark:text-white">{{ scenario.monthly_maintenance_cost|currency:CURRENCY_SYMBOL }}</p>
+        </div>
+        <div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Error Rate Reduction</p>
+            <p class="text-sm font-medium text-gray-900 dark:text-white">{{ scenario.error_rate_reduction }}%</p>
+        </div>
+        <div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Created</p>
+            <p class="text-sm font-medium text-gray-900 dark:text-white">{{ scenario.created_at|date:"M d, Y" }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>const currencySymbol = '{{ CURRENCY_SYMBOL }}';</script>
+<script>const projectionData = {{ projection_json|safe }};</script>
+<script src="{% static 'js/charts.js' %}"></script>
+{% endblock %}

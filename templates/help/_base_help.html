@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title|default:"Help Center" }} — Help — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Help Center</h1>
+    <p class="text-gray-500 dark:text-gray-400 mt-1">Learn how to use the RPA ROI Calculator</p>
+</div>
+
+<div class="flex flex-col lg:flex-row gap-8">
+    <!-- Sidebar -->
+    <aside class="lg:w-64 flex-shrink-0">
+        {% include "help/_sidebar.html" %}
+    </aside>
+
+    <!-- Main content -->
+    <div class="flex-1 min-w-0">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 lg:p-8">
+            {% block help_content %}{% endblock %}
+        </div>
+
+        <!-- Previous / Next navigation -->
+        {% if prev_page or next_page %}
+        <div class="flex justify-between items-center mt-6">
+            {% if prev_page %}
+            <a href="{{ prev_page.url }}" class="inline-flex items-center text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors">
+                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                {{ prev_page.title }}
+            </a>
+            {% else %}<span></span>{% endif %}
+            {% if next_page %}
+            <a href="{{ next_page.url }}" class="inline-flex items-center text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors">
+                {{ next_page.title }}
+                <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+            {% else %}<span></span>{% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
