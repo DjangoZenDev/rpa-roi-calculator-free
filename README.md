@@ -1,5 +1,7 @@
 # Django RPA ROI Calculator — Free Edition
 
+![RPA ROI Calculator](docs/screenshots/hero.png)
+
 **Interactive RPA Return-on-Investment Calculator & Dashboard**
 
 A free, fully functional Django application for calculating Return on Investment for Robotic Process Automation (RPA) initiatives. Enter your process details and instantly see monthly savings, annual ROI, payback period, and 36-month projections.
